@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Aesthetic Darker Beige & Indigo Palette */
+  --background: 35 25% 92%; /* Richer Linen Beige */
+  --foreground: 230 60% 12%; /* Deeper Indigo Text */
+
+  --card: 35 20% 94%;
+  --card-foreground: 230 60% 12%;
+
+  --primary: 230 60% 32%; /* Deeper scholarly indigo */
+  --primary-foreground: 35 25% 92%;
+
+  --accent: 230 35% 45%; 
+  --accent-foreground: 35 25% 92%;
+
+  --gold: 38 60% 45%; 
+  --gold-foreground: 230 60% 12%;
+
+  --border: 35 20% 84%;
+  --input: 35 20% 84%;
+  --ring: 230 60% 35%;
+
+  --radius: 2rem; /* Ultra rounded, premium feel */
+}
+
+.dark {
+  --background: 230 60% 8%; /* Very Deep Navy/Indigo */
+  --foreground: 35 20% 90%; /* Soft Beige Text */
+
+  --card: 230 60% 10%;
+  --card-foreground: 35 20% 90%;
+
+  --primary: 230 70% 70%; /* Softer Indigo for Dark Mode */
+  --primary-foreground: 230 60% 8%;
+
+  --accent: 230 30% 60%;
+  --accent-foreground: 35 20% 90%;
+
+  --gold: 38 65% 65%;
+  --gold-foreground: 230 60% 8%;
+
+  --border: 230 50% 15%;
+  --input: 230 50% 15%;
+  --ring: 230 70% 70%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .islamic-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l15 30-15 30-15-30z' fill='%233a4192' fill-opacity='0.04' fill-rule='evenodd'/%3E%3C/svg%3E");
+  }
+  
+  .glass {
+    @apply bg-card/70 backdrop-blur-xl border border-border/50;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Custom Scrollbar Utility */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(231 48% 48% / 0.1);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(231 48% 48% / 0.2);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
